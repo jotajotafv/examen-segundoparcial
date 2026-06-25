@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" role="img" aria-label="Botiquín">
+  <rect x="18" y="32" width="84" height="55" rx="10" fill="#ffffff" stroke="#111827" stroke-width="4"/>
+  <path d="M45 32V22c0-5 4-9 9-9h12c5 0 9 4 9 9v10" fill="none" stroke="#111827" stroke-width="4"/>
+  <path d="M54 44h12v12h12v12H66v12H54V68H42V56h12V44z" fill="#dc2626"/>
+</svg>

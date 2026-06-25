@@ -1,0 +1,9 @@
+AQUÍ VAN LOS SONIDOS
+
+Coloca aquí archivos .mp3 o .wav.
+El código ya intenta reproducir:
+
+- correcto.mp3
+- error.mp3
+
+Si no colocas sonidos, el proyecto igual funciona.

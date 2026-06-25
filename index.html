@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Entorno web interactivo en 3D para la simulación de primeros auxilios básicos mediante WebGL y Three.js." />
+  <title>Simulador 3D de Primeros Auxilios</title>
+  <link rel="stylesheet" href="./src/style.css" />
+
+  <!--
+    Three.js usando importmap.
+    Así el proyecto funciona con Live Server sin instalar dependencias.
+  -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.184.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">
+      <img src="./assets/svg/cruz.svg" alt="Cruz médica" class="logo-svg" />
+      <div>
+        <h1>Primeros Auxilios 3D</h1>
+        <p>Simulación web interactiva mediante WebGL y Three.js</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <h2>Escenarios de emergencia</h2>
+      <p class="descripcion">
+        Selecciona un escenario y realiza las acciones correctas para aprender primeros auxilios básicos.
+      </p>
+
+      <div class="escenarios" aria-label="Lista de escenarios">
+        <button class="btn escenario activo" data-escenario="rcp">RCP</button>
+        <button class="btn escenario" data-escenario="atragantamiento">Atragantamiento</button>
+        <button class="btn escenario" data-escenario="hemorragia">Hemorragia</button>
+      </div>
+
+      <div class="info-box">
+        <h3 id="tituloEscenario">Escenario: RCP</h3>
+        <p id="textoEscenario">
+          Una persona se encuentra inconsciente en el suelo. Debes actuar siguiendo los pasos básicos.
+        </p>
+      </div>
+
+      <h3>Acciones</h3>
+      <div id="acciones" class="acciones"></div>
+
+      <div class="resultado" aria-live="polite">
+        <h3>Retroalimentación</h3>
+        <p id="mensaje">Selecciona una acción para comenzar.</p>
+        <p class="puntaje">Puntaje: <span id="puntaje">0</span></p>
+      </div>
+
+      <button id="reiniciar" class="btn reiniciar">Reiniciar escenario</button>
+    </section>
+
+    <section class="visor">
+      <div id="canvas-container"></div>
+      <div class="ayuda">
+        <strong>Controles:</strong> Arrastra con el mouse para mover la cámara. Usa la rueda para acercar o alejar.
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Proyecto de Programación Gráfica | Universidad Nacional “Siglo XX”</p>
+  </footer>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

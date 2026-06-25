@@ -1,0 +1,8 @@
+AQUÍ VAN LAS IMÁGENES
+
+Coloca aquí imágenes .jpg, .png o .webp.
+Ejemplos:
+
+- fondo.jpg
+- portada.png
+- instrucciones.png

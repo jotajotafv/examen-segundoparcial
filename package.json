@@ -1,0 +1,22 @@
+{
+  "name": "primeros-auxilios-3d",
+  "version": "1.0.0",
+  "description": "Entorno web interactivo en 3D para la simulación de primeros auxilios básicos mediante WebGL y Three.js.",
+  "scripts": {
+    "start": "vite --host 0.0.0.0",
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "threejs",
+    "webgl",
+    "primeros-auxilios",
+    "simulador-3d"
+  ],
+  "author": "Juan Jose Fernandez Villazon",
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "latest"
+  }
+}

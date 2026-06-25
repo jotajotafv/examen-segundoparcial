@@ -1,0 +1,16 @@
+AQUÍ VAN LOS MODELOS 3D
+
+Coloca en esta carpeta tus archivos .glb o .gltf.
+Ejemplos recomendados:
+
+- paciente.glb
+- botiquin.glb
+- habitacion.glb
+- venda.glb
+
+Luego abre src/main.js y busca estas líneas:
+
+// cargarModeloGLB('./assets/modelos/paciente.glb', 0, 0, 0, 1);
+// cargarModeloGLB('./assets/modelos/botiquin.glb', -2.5, 0, 0, 1);
+
+Quita las dos barras // para activar la carga del modelo.
