@@ -4,13 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Entorno web interactivo en 3D para la simulación de primeros auxilios básicos mediante WebGL y Three.js." />
-  <title>Simulador 3D de Primeros Auxilios</title>
+  <title>Inicio | Simulador 3D de Primeros Auxilios</title>
   <link rel="stylesheet" href="./src/style.css" />
 
-  <!--
-    Three.js usando importmap.
-    Así el proyecto funciona con Live Server sin instalar dependencias.
-  -->
   <script type="importmap">
   {
     "imports": {
@@ -31,11 +27,19 @@
     </div>
   </header>
 
+  <nav class="app-nav" aria-label="Menú principal">
+    <a href="./index.html" class="activo">Inicio</a>
+    <a href="./escenarios.html">Escenarios 3D</a>
+    <a href="./informacion.html">Información</a>
+  </nav>
+
   <main class="layout">
     <section class="panel">
-      <h2>Escenarios de emergencia</h2>
+      <span class="etiqueta">Página 1 de 3</span>
+      <h2>Simulador principal</h2>
       <p class="descripcion">
         Selecciona un escenario y realiza las acciones correctas para aprender primeros auxilios básicos.
+        Esta página contiene el simulador interactivo con modelo 3D, botones, puntaje y retroalimentación.
       </p>
 
       <div class="escenarios" aria-label="Lista de escenarios">
@@ -61,6 +65,11 @@
       </div>
 
       <button id="reiniciar" class="btn reiniciar">Reiniciar escenario</button>
+
+      <div class="acciones-secundarias">
+        <a class="btn enlace" href="./escenarios.html">Ver página de escenarios</a>
+        <a class="btn enlace" href="./informacion.html">Ver información del proyecto</a>
+      </div>
     </section>
 
     <section class="visor">

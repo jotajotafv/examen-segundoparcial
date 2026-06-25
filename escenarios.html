@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Escenarios educativos en 3D para primeros auxilios básicos: RCP, atragantamiento y hemorragia." />
+  <title>Escenarios 3D | Primeros Auxilios</title>
+  <link rel="stylesheet" href="./src/style.css" />
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.184.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">
+      <img src="./assets/svg/corazon.svg" alt="Ícono de corazón" class="logo-svg" />
+      <div>
+        <h1>Escenarios 3D</h1>
+        <p>Modelos interactivos aplicados a primeros auxilios básicos</p>
+      </div>
+    </div>
+  </header>
+
+  <nav class="app-nav" aria-label="Menú principal">
+    <a href="./index.html">Inicio</a>
+    <a href="./escenarios.html" class="activo">Escenarios 3D</a>
+    <a href="./informacion.html">Información</a>
+  </nav>
+
+  <main class="page-container">
+    <section class="hero-page">
+      <span class="etiqueta">Página 2 de 3</span>
+      <h2>Exploración de escenarios educativos</h2>
+      <p>
+        Esta página presenta los tres casos principales del proyecto. Cada botón carga un modelo 3D diferente
+        sin duplicar archivos, usando los mismos modelos que ya están guardados en la carpeta <strong>assets/modelos/</strong>.
+      </p>
+      <div class="botones-modelo">
+        <button class="btn activo" data-viewer-target="visorModelo" data-model-button="./assets/modelos/rcp.glb" data-title="Modelo 3D: RCP">Ver RCP</button>
+        <button class="btn" data-viewer-target="visorModelo" data-model-button="./assets/modelos/atragantamiento.glb" data-title="Modelo 3D: Atragantamiento">Ver atragantamiento</button>
+        <button class="btn" data-viewer-target="visorModelo" data-model-button="./assets/modelos/hemorragia.glb" data-title="Modelo 3D: Hemorragia">Ver hemorragia</button>
+      </div>
+    </section>
+
+    <section class="contenido-doble">
+      <article class="panel grande">
+        <h2 id="tituloModeloPagina">Modelo 3D: RCP</h2>
+        <p id="estadoModeloPagina" class="estado-modelo">Cargando modelo 3D...</p>
+        <div
+          id="visorModelo"
+          class="mini-visor"
+          data-model-viewer
+          data-model="./assets/modelos/rcp.glb"
+          data-scale="1"
+          data-status="#estadoModeloPagina"
+          data-title-target="#tituloModeloPagina">
+        </div>
+      </article>
+
+      <aside class="panel">
+        <h2>Menú de contenidos</h2>
+        <div class="cards-info">
+          <article class="mini-card">
+            <h3>RCP</h3>
+            <p>Permite observar una situación de emergencia donde el usuario aprende pasos básicos de respuesta.</p>
+          </article>
+          <article class="mini-card">
+            <h3>Atragantamiento</h3>
+            <p>Representa una obstrucción de vía aérea y orienta sobre la toma de decisiones inicial.</p>
+          </article>
+          <article class="mini-card">
+            <h3>Hemorragia</h3>
+            <p>Presenta una situación de sangrado donde se practican acciones como protección y presión directa.</p>
+          </article>
+        </div>
+        <a class="btn enlace ancho" href="./index.html">Ir al simulador principal</a>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Escenarios 3D | Primeros Auxilios Básicos</p>
+  </footer>
+
+  <script type="module" src="./src/page-model.js"></script>
+</body>
+</html>

@@ -13,6 +13,7 @@
   --blanco: #ffffff;
   --negro: #111827;
   --verde: #15803d;
+  --azul: #2563eb;
 }
 
 body {
@@ -51,12 +52,42 @@ body {
   opacity: 0.95;
 }
 
+.app-nav {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: #ffffff;
+  padding: 12px 20px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.app-nav a {
+  text-decoration: none;
+  color: var(--negro);
+  background: #f3f4f6;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-weight: bold;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.app-nav a:hover,
+.app-nav a.activo {
+  background: var(--rojo);
+  color: white;
+}
+
 .layout {
   display: grid;
   grid-template-columns: 390px 1fr;
   gap: 20px;
   padding: 20px;
-  min-height: calc(100vh - 140px);
+  min-height: calc(100vh - 190px);
 }
 
 .panel {
@@ -64,6 +95,10 @@ body {
   border-radius: 18px;
   padding: 20px;
   box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.panel.grande {
+  min-height: 420px;
 }
 
 .panel h2 {
@@ -75,6 +110,17 @@ body {
   font-size: 14px;
   line-height: 1.5;
   margin-bottom: 18px;
+}
+
+.etiqueta {
+  display: inline-block;
+  background: #fee2e2;
+  color: var(--rojo-oscuro);
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 12px;
 }
 
 .escenarios,
@@ -93,6 +139,7 @@ body {
   cursor: pointer;
   font-weight: bold;
   transition: 0.2s;
+  text-align: center;
 }
 
 .btn:hover {
@@ -103,6 +150,22 @@ body {
 .btn.activo {
   background: var(--rojo);
   color: white;
+}
+
+.btn.enlace {
+  display: inline-block;
+  text-decoration: none;
+  background: var(--azul);
+  color: white;
+}
+
+.btn.enlace:hover {
+  background: #1d4ed8;
+}
+
+.btn.ancho {
+  width: 100%;
+  margin-top: 14px;
 }
 
 .accion-btn {
@@ -159,6 +222,18 @@ body {
   color: white;
 }
 
+.acciones-secundarias {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.acciones-secundarias.sin-margen {
+  margin-top: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .visor {
   position: relative;
   background: var(--negro);
@@ -195,6 +270,106 @@ body {
   font-weight: bold;
 }
 
+.page-container {
+  width: min(1180px, calc(100% - 40px));
+  margin: 20px auto;
+}
+
+.hero-page {
+  background: white;
+  border-radius: 22px;
+  padding: 26px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  margin-bottom: 20px;
+}
+
+.hero-page h2 {
+  color: var(--rojo-oscuro);
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.hero-page p {
+  line-height: 1.6;
+}
+
+.botones-modelo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.contenido-doble {
+  display: grid;
+  grid-template-columns: 1.5fr 0.9fr;
+  gap: 20px;
+}
+
+.mini-visor {
+  width: 100%;
+  height: 500px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--negro);
+  margin-top: 12px;
+}
+
+.mini-visor.pequeno {
+  height: 360px;
+}
+
+.estado-modelo {
+  background: #eff6ff;
+  color: #1e40af;
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
+  padding: 10px;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.cards-info {
+  display: grid;
+  gap: 12px;
+}
+
+.mini-card {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-left: 5px solid var(--rojo);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.mini-card h3 {
+  color: var(--rojo-oscuro);
+  margin-bottom: 6px;
+}
+
+.mini-card p {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.texto-academico h2 {
+  margin-top: 18px;
+}
+
+.texto-academico h2:first-child {
+  margin-top: 0;
+}
+
+.texto-academico p,
+.texto-academico li {
+  line-height: 1.65;
+  margin-bottom: 10px;
+}
+
+.texto-academico ul {
+  padding-left: 22px;
+}
+
 .footer {
   text-align: center;
   padding: 14px;
@@ -203,7 +378,8 @@ body {
 }
 
 @media (max-width: 900px) {
-  .layout {
+  .layout,
+  .contenido-doble {
     grid-template-columns: 1fr;
   }
 
@@ -211,7 +387,16 @@ body {
     min-height: 420px;
   }
 
+  .mini-visor,
+  .mini-visor.pequeno {
+    height: 420px;
+  }
+
   .header h1 {
     font-size: 21px;
+  }
+
+  .acciones-secundarias.sin-margen {
+    grid-template-columns: 1fr;
   }
 }
