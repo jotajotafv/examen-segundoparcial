@@ -301,7 +301,7 @@ function crearObjetoSegunEscenario(tipo) {
     objetoEscenario = crearIconoAlerta();
     objetoEscenario.position.set(-2.5, 0.95, 0);
 
-    cargarModeloGLB('./assets/modelos/atragantamiento.glb', 0, 2, 0, 4);
+    cargarModeloGLB('./assets/modelos/atragantamiento.glb', 0, 2 , 0, 4);
   }
 
   if (tipo === 'hemorragia') {
