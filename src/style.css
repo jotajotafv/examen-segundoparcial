@@ -458,3 +458,132 @@ footer {
 body {
   overflow-x: hidden;
 }
+/* ==================================================
+   CORRECCIÓN DE BOTONES Y TEXTOS MONTADOS
+   Pegar al final de src/style.css
+================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+/* Botones generales */
+.btn,
+button,
+.boton,
+a.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: normal;
+  line-height: 1.2;
+  min-height: 48px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Contenedores de botones */
+.acciones,
+.botones,
+.escenarios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+}
+
+/* Botones dentro del panel izquierdo */
+.panel .acciones,
+.panel .botones,
+.panel .escenarios {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+/* Botones del simulador principal */
+.panel .btn,
+.panel button,
+.panel a.btn,
+.acciones .btn,
+.acciones button {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Botones de navegación */
+.navbar a,
+.nav a,
+.menu a,
+body > nav a {
+  width: auto;
+  min-width: 120px;
+}
+
+/* Botones de escenarios en páginas grandes */
+.hero-page .botones,
+.hero-page .escenarios,
+.contenedor .botones,
+.page-container .botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-page .btn,
+.hero-page button,
+.contenedor .btn,
+.page-container .btn {
+  width: auto;
+  min-width: 140px;
+}
+
+/* Caja de retroalimentación */
+.resultado,
+.info-box,
+.modelo-info {
+  width: 100%;
+  overflow: hidden;
+  word-wrap: break-word;
+}
+
+.resultado h3 {
+  font-size: 20px;
+  margin-bottom: 8px;
+  color: #991b1b;
+}
+
+.resultado p {
+  font-size: 15px;
+  line-height: 1.45;
+  margin-bottom: 8px;
+}
+
+/* Evita que los enlaces se monten */
+a {
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+/* En pantallas pequeñas, todo en columna */
+@media (max-width: 700px) {
+  .botones,
+  .acciones,
+  .escenarios {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .btn,
+  button,
+  .boton,
+  a.btn {
+    width: 100%;
+  }
+}
